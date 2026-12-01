@@ -1,0 +1,29 @@
+# Descarga cada 30 minutos el calendario de Booking y lo guarda como disponibilidad.ics
+# para que la web muestre los días ocupados.
+name: Sincronizar calendario de Booking
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar calendario
+        env:
+          BOOKING_ICAL_URL: ${{ secrets.BOOKING_ICAL_URL }}
+        run: |
+          if [ -z "$BOOKING_ICAL_URL" ]; then echo "Sin enlace iCal configurado; se usa disponibilidad.json"; exit 0; fi
+          curl -fsSL "$BOOKING_ICAL_URL" -o nuevo.ics
+          grep -q "BEGIN:VCALENDAR" nuevo.ics
+          mv nuevo.ics disponibilidad.ics
+      - name: Guardar si ha cambiado
+        run: |
+          git config user.name "sincronizacion-booking"
+          git config user.email "actions@users.noreply.github.com"
+          [ -f disponibilidad.ics ] || exit 0
+          git add disponibilidad.ics
+          git diff --cached --quiet || (git commit -m "Actualizar disponibilidad" && git push)
