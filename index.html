@@ -156,6 +156,20 @@ dialog::backdrop{background:#000}
 .near ul{padding-left:1.1em;margin:0}.near li{margin:0 0 10px}
 .near img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
 @media(max-width:820px){.near{grid-template-columns:1fr}}
+/* qué hacer */
+.plan{background:var(--stone)}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 22px}
+.ptabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Figtree,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ptabs button[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.ptabs svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.pc h3{font-size:21px;font-weight:600}
+.pc p{margin:0;color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:13px;font-weight:500;background:var(--stone);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pc a{margin-top:auto;padding-top:6px;font-weight:600;font-size:15px;text-decoration-color:var(--tile);text-underline-offset:4px}
+.pnote{margin-top:18px;color:var(--mute);font-size:14px}
 /* contacto */
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:26px}
 .cc{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -199,7 +213,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <header id="hd">
   <a class="logo" href="#inicio">El Madrigal</a>
-  <nav><a href="#casa">La casa</a><a href="#galeria">Fotos</a><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#reservar">Disponibilidad</a><a href="#entorno">Entorno</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#casa">La casa</a><a href="#galeria">Fotos</a><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#reservar">Disponibilidad</a><a href="#entorno">Entorno</a><a href="#planes">Qué hacer</a><a href="#contacto">Contacto</a></nav>
   <a class="btn b-white" href="#reservar">Reservar</a>
 </header>
 
@@ -283,14 +297,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <blockquote>«La casa está limpia. Tiene de todo. Camas cómodas. Calefacción y chimenea. Estuvimos muy bien.»<cite>Fernando, España</cite></blockquote>
       <blockquote>«Beautiful place and setting. Very clean and comfortable, host very responsive.»<cite>Cristina, Reino Unido</cite></blockquote>
     </div>
-    <p class="src"><a href="https://www.booking.com/hotel/es/tu-casita-en-cercedilla.es.html#tab-reviews" rel="noopener">Leer todos los comentarios en Booking.com</a></p>
   </div>
 </section>
 
 <section class="band book" id="reservar">
   <div class="wrap">
     <h2>Disponibilidad y reserva</h2>
-    <p class="lead" style="margin-top:14px">Elige la llegada y la salida, sin límite de noches. Verás el precio por noche y los días que ya están reservados.</p>
+    <p class="lead" style="margin-top:14px">120 € la noche entre semana y 185 € la noche en viernes y sábado. Elige tus fechas y envíanos la solicitud por email o WhatsApp.</p>
     <div class="bk">
       <div class="cal">
         <div class="calnav"><button id="cprev" aria-label="Mes anterior">‹</button><span id="cnow" style="font-weight:600"></span><button id="cnext" aria-label="Mes siguiente">›</button></div>
@@ -308,9 +321,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <button class="clear" id="clr" hidden>Borrar fechas</button>
         </div>
         <a class="btn b-blue" id="pay" href="#" hidden rel="noopener">Reservar y pagar</a>
-        <a class="btn b-white" id="bkg" href="#" rel="noopener">Reservar en Booking</a>
-        <a class="btn b-ghost" id="mail" href="mailto:ccondey@gmail.com">Solicitar por email</a>
-        <a class="btn b-ghost" id="wa" href="https://wa.me/34651815450" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn b-white" id="mail" href="mailto:ccondey@gmail.com">Solicitar reserva por email</a>
+        <a class="btn b-ghost" id="wa" href="https://wa.me/34651815450" rel="noopener">Reservar por WhatsApp</a>
         <p class="note">También puedes llamar al 651 815 450 o al 609 006 422, o escribir a ccondey@gmail.com.</p>
       </div>
     </div>
@@ -331,6 +343,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </ul>
       <p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&query=Calle+de+la+Cebollita+1+Cercedilla" rel="noopener">Ver la ubicación en Google Maps</a></p>
     </div>
+  </div>
+</section>
+
+<section class="band plan" id="planes">
+  <div class="wrap">
+    <h2>Qué hacer en Cercedilla</h2>
+    <p class="lead" style="margin-top:14px">Nuestras recomendaciones para comer bien, caminar por la sierra y pasarlo en grande, muchas a pocos minutos de casa.</p>
+    <div class="tabs ptabs" role="tablist" id="ptabs"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="pnote">Te recomendamos confirmar horarios y aperturas antes de ir, sobre todo fuera de temporada.</p>
   </div>
 </section>
 
@@ -362,11 +384,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 {
 /* ======= CONFIGURACIÓN ======= */
 const CONFIG={
-  bookingUrl:"https://www.booking.com/hotel/es/tu-casita-en-cercedilla.html",
   calendarios:["disponibilidad.ics"], // se actualiza solo desde Booking (ver LEEME.md)
   copiaBooking:"disponibilidad.json", // copia de la disponibilidad de Booking, por si no hay .ics
   motorReservas:"",   // enlace del motor de reservas con pago (Smoobu u otro). Si se rellena, aparece "Reservar y pagar"
-  precioNoche:null,   // por ejemplo 185 para mostrar un precio orientativo
+  precioEntreSemana:120, // € por noche de domingo a jueves
+  precioFinde:185,       // € por noche de viernes y sábado
   minNoches:1,
   email:"ccondey@gmail.com",
   whatsapp:"34651815450",
@@ -410,6 +432,37 @@ addEventListener("resize",()=>{if(lb.open)go(cur,false)});
 
 /* opiniones */
 $("bars").innerHTML=[["Confort",9.6],["Limpieza",9.5],["Personal",9.5],["Instalaciones",9.3],["Calidad-precio",9.2],["Ubicación",8.9],["Wifi",10]].map(([n,v])=>`<div class="bar"><span>${n}</span><b>${String(v).replace(".",",")}</b><i style="--w:${v*10}%"></i></div>`).join("");
+/* qué hacer */
+const PL={
+ comer:{t:"Dónde comer",i:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>',l:[
+  ["Los Sarmientos","Cocina casera muy valorada a solo 200 m de la casa. Famosos sus calamares, el crujiente de morcilla y las croquetas.",["200 m","Cocina tradicional"],"Restaurante Los Sarmientos Cercedilla"],
+  ["Casa Pepa · Bodegas Manchegas","Bar de toda la vida para tapear y comer raciones, a un paseo de casa.",["350 m","Tapas y raciones"],"Bodegas Manchegas Casa Pepa Cercedilla"],
+  ["Restaurante Yeyu","En la Calle Mayor, de los más recomendados del pueblo para una comida o cena especial.",["Centro","Calle Mayor 24"],"Restaurante Yeyu Cercedilla"],
+  ["El Andabe","Uno de los restaurantes mejor puntuados de Cercedilla, con buen ambiente y servicio.",["Centro","Cocina española"],"Restaurante El Andabe Cercedilla"],
+  ["Dame La Brasa","Carnes y platos a la brasa para reponer fuerzas después de una ruta.",["1,1 km","Brasa"],"Dame La Brasa Cercedilla"],
+  ["Petite Cuisine","Cafetería y pastelería de brunch, con un Solete de la Guía Repsol. La parada perfecta antes de subir al monte.",["Desayuno y brunch","Solete Repsol"],"Petite Cuisine Cercedilla"],
+  ["Casa Cirilo","Restaurante en plena área de Las Dehesas, en el punto de salida de muchas excursiones.",["Las Dehesas","Junto a las rutas"],"Casa Cirilo Las Dehesas Cercedilla"]]},
+ rutas:{t:"Rutas",i:'<path d="M3 20l6-12 4 6 3-4 5 10z"/>',l:[
+  ["Calzada Romana y Puente del Descalzo","Uno de los tramos de calzada romana mejor conservados de Madrid, del siglo I, que sube por el Valle de la Fuenfría desde Las Dehesas.",["Fácil · media","Historia"],"Calzada Romana Cercedilla"],
+  ["Camino Schmid","La gran clásica del Guadarrama, señalizada en 1926: del Puerto de Navacerrada al Valle de la Fuenfría bordeando Siete Picos, sin grandes desniveles.",["Media","Clásica"],"Camino Schmid Puerto de Navacerrada"],
+  ["Siete Picos","Subida a las crestas de granito que se ven desde todo el pueblo, por encima de los 2.000 m, con vistas a Madrid y a Segovia.",["Exigente","Vistas"],"Siete Picos Sierra de Guadarrama"],
+  ["Mirador de los Poetas y Majalasna","Ruta circular desde Las Dehesas con miradores dedicados a poetas y subida al pico Majalasna.",["Media","Circular"],"Mirador de los Poetas Cercedilla"],
+  ["Senda Circular de Cercedilla","Sale y vuelve a la estación de tren, a 1,1 km de casa, y pasa junto al área recreativa de Las Dehesas.",["Fácil","Sin coche"],"Estación de tren Cercedilla"],
+  ["Puerto de la Fuenfría","Paso histórico entre Madrid y Segovia, con monumento a la antigua calzada y praderas para descansar.",["Media","Paisaje"],"Puerto de la Fuenfría"]]},
+ hacer:{t:"Actividades",i:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',l:[
+  ["Aventura Amazonia","Parque de aventura entre pinos con más de 110 juegos y unas 33 tirolinas, con circuitos para niños y adultos.",["3,9 km","Familias"],"Aventura Amazonia Cercedilla"],
+  ["Piscinas naturales Las Berceas","Piscinas al aire libre en el Valle de la Fuenfría, abiertas en verano, rodeadas de pinar.",["Verano","Valle de la Fuenfría"],"Piscinas naturales Las Berceas Cercedilla"],
+  ["Tren a Cotos","El tren C9 de vía estrecha sube de Cercedilla al Puerto de Navacerrada y Cotos durante todo el año. En verano hay además Tren de la Naturaleza con guía.",["Todo el año","Sin coche"],"Estación de tren Cercedilla"],
+  ["Esquí en Navacerrada","La estación de esquí del Puerto de Navacerrada está a unos 10 km; Valdesquí, un poco más arriba.",["10 km","Invierno"],"Estación de esquí Puerto de Navacerrada"],
+  ["Área recreativa Las Dehesas","Praderas, merenderos y arroyos a los pies de la Fuenfría: ideal para pasar el día con niños.",["Familias","Picnic"],"Las Dehesas Cercedilla"],
+  ["Bici y rutas a caballo","Pistas forestales del Parque Nacional para bicicleta de montaña, y salidas a caballo por la zona.",["Aire libre","Todo el año"],"rutas a caballo Cercedilla"],
+  ["Monasterio de El Escorial","Para un día de cultura: el Real Monasterio está a unos 18 km en coche.",["18 km","Cultura"],"Real Monasterio de El Escorial"]]}
+};
+const pt=$("ptabs"),pg=$("pgrid");let pk="comer";
+pt.innerHTML=Object.entries(PL).map(([k,v])=>`<button role="tab" data-k="${k}" aria-selected="${k===pk}"><svg viewBox="0 0 24 24">${v.i}</svg>${v.t}</button>`).join("");
+const drawP=()=>{pg.innerHTML=PL[pk].l.map(([n,d,t,q])=>`<article class="pc"><h3>${n}</h3><p>${d}</p><div class="tags">${t.map(x=>`<span>${x}</span>`).join("")}</div><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" rel="noopener">Ver en el mapa</a></article>`).join("")};
+pt.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pk=b.dataset.k;pt.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));drawP()});
+drawP();
 /* cabecera */
 const hd=$("hd");const onS=()=>hd.classList.toggle("solid",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
 
@@ -429,6 +482,7 @@ function parseICS(t){t=t.replace(/\r?\n[ \t]/g,"");
     for(let d=s;d<e;d=addD(d,1))busy.add(iso(d));}}
 const freeRange=(a,b)=>{for(let d=a;d<b;d=addD(d,1))if(busy.has(iso(d)))return false;return true};
 const nightsOf=(a,b)=>Math.round((b-a)/864e5);
+const pN=d=>[5,6].includes(d.getDay())?CONFIG.precioFinde:CONFIG.precioEntreSemana;
 function month(base){
   const y=base.getFullYear(),m=base.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   let h=`<div class="m"><h3>${cap(base.toLocaleDateString("es-ES",{month:"long",year:"numeric"}))}</h3><div class="dw">${["L","M","X","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="days">`+"<span></span>".repeat(first);
@@ -438,7 +492,7 @@ function month(base){
     if(ini&&fin&&d>ini&&d<fin)c+=" in";
     if(ini&&!fin&&hov&&d>ini&&d<=hov&&freeRange(ini,hov))c+=+d===+hov?" e":" hov";
     const dis=past||(b&&!canEnd);
-    h+=`<button data-d="${k}" class="${c}" ${dis?"disabled":""} aria-label="${d.toLocaleDateString("es-ES",{dateStyle:"full"})}${b?" (ocupado)":u?" (consultar)":price[k]?` (${price[k]} € la noche)`:""}">${i}${!past&&!b&&price[k]?`<small>${price[k]}</small>`:""}</button>`;}
+    h+=`<button data-d="${k}" class="${c}" ${dis?"disabled":""} aria-label="${d.toLocaleDateString("es-ES",{dateStyle:"full"})}${b?" (ocupado)":u?" (consultar)":` (${pN(d)} € la noche)`}">${i}${!past&&!b?`<small>${pN(d)}</small>`:""}</button>`;}
   return h+"</div></div>";}
 function drawCal(){
   $("months").innerHTML=month(view)+month(new Date(view.getFullYear(),view.getMonth()+1,1));
@@ -448,14 +502,11 @@ function drawCal(){
   $("din").value=ini?iso(ini):"";$("dout").value=fin?iso(fin):"";
   $("din").min=iso(today);$("dout").min=iso(ini?addD(ini,CONFIG.minNoches):addD(today,1));
   $("gn").textContent=guests;$("clr").hidden=!ini;
-  let tot=0,ok=nights>0;for(let d=ini;ok&&d<fin;d=addD(d,1)){const v=price[iso(d)]??CONFIG.precioNoche;if(v==null)ok=false;else tot+=v}
+  let tot=0,ok=nights>0;for(let d=ini;ok&&d<fin;d=addD(d,1))tot+=pN(d);
   const pr=$("price");pr.hidden=!ok;
-  if(ok)pr.innerHTML=`<span>${nights} ${nights===1?"noche":"noches"}<br><small>Precio orientativo según Booking</small></span><strong>${tot.toLocaleString("es-ES")} €</strong>`;
-  if(ini&&fin&&horizon&&fin>addD(horizon,1))$("sum").textContent+=" · Estas fechas aún no están abiertas en Booking: escríbenos y te confirmamos.";
-  const u=new URL(CONFIG.bookingUrl);
-  if(ini&&fin){u.searchParams.set("checkin",iso(ini));u.searchParams.set("checkout",iso(fin));}
-  u.searchParams.set("group_adults",guests);u.searchParams.set("no_rooms",1);u.searchParams.set("lang","es");
-  $("bkg").href=u.toString();
+  if(ok)pr.innerHTML=`<span>${nights} ${nights===1?"noche":"noches"}<br><small>${CONFIG.precioEntreSemana} € entre semana · ${CONFIG.precioFinde} € viernes y sábado</small></span><strong>${tot.toLocaleString("es-ES")} €</strong>`;
+  if(ini&&fin&&horizon&&fin>addD(horizon,1))$("sum").textContent+=" · Escríbenos y te confirmamos la disponibilidad de esas fechas.";
+
   const fechas=ini&&fin?`del ${ini.toLocaleDateString("es-ES")} al ${fin.toLocaleDateString("es-ES")} (${nights} noches)`:"(indicar fechas)";
   const txt=`Hola, me gustaría reservar El Madrigal ${fechas} para ${guests} personas. ¿Está disponible? Gracias.`;
   $("mail").href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Reserva El Madrigal")}&body=${encodeURIComponent(txt)}`;
@@ -492,8 +543,8 @@ drawCal();
     if(!ok.length){const h=fromIso(snap.hasta);for(let d=fromIso(snap.desde);d<=h;d=addD(d,1)){const k=iso(d);if(!snap.libres[k])busy.add(k)}horizon=h}
   }
   const act=snap?fromIso(snap.actualizado).toLocaleDateString("es-ES",{day:"numeric",month:"long"}):"";
-  $("status").textContent=ok.length?"Disponibilidad sincronizada con Booking. Los días tachados están ocupados."
-    :snap?`Disponibilidad y precios de Booking (actualizado el ${act}). Los días tachados están ocupados; los grises aún no están abiertos.`
+  $("status").textContent=ok.length?"Disponibilidad actualizada. Los días tachados están ocupados."
+    :snap?`Disponibilidad actualizada el ${act}. Los días tachados están ocupados; en los grises, consúltanos.`
     :"Elige tus fechas y te confirmamos la disponibilidad al momento.";
   drawCal();
 })();
